@@ -1,14 +1,16 @@
-# FLAM Browser
+# SonoTag
 
-FLAM Browser is a modern web console for live microphone input, frequency-range
-inspection, and real-time audio diagnostics. It pairs a lightweight React UI
-with a FastAPI backend that will host FLAM inference.
+SonoTag lets you describe a sound in words and see when it occurs in a live
+microphone signal or a media clip. A React interface displays the spectrogram
+and sound-tag scores. A Python backend runs OpenFLAM inference on CPU or CUDA.
 
 ## What you get today
-- Mic selection, permission flow, and live level meter.
+- Select a microphone and monitor its live level, or load a supported YouTube,
+  Vimeo, or SoundCloud link for analysis.
+- Enter sound labels and inspect how each label's score changes over time.
 - Real-time spectrogram with adjustable frequency range.
 - System Snapshot panel with host specs (backend) and browser caps.
-- Buffer recommendation placeholder (backend heuristic for now).
+- The backend suggests a buffer duration based on the host's CPU core count.
 
 ## Quick start
 Windows:
@@ -27,17 +29,17 @@ chmod +x *.command
 ## Requirements
 - Python 3.10-3.12 (3.11 recommended for OpenFLAM). Install scripts can prompt to install 3.11.
 - Node.js 18+ (npm included)
-- Git (for auto-cloning OpenFLAM during install)
+- Git (used by the installers to fetch OpenFLAM if its source is missing)
 
 ## Architecture
 - `frontend/`: Vite + React UI.
-- `backend/`: FastAPI service for system info and future FLAM inference.
+- `backend/`: FastAPI service for media preparation, OpenFLAM inference, and host diagnostics.
 - `docs/roadmap.md`: product vision, milestones, and next steps.
 
 ## Notes
 - Browser hardware metrics can be capped by privacy settings; host specs come
   from the backend.
-- OpenFLAM is a separate repo clone in `openflam/` and is not tracked here.
+- The OpenFLAM source is included in `openflam/`. Sound tagging requires the model weights.
 - OpenFLAM is under a non-commercial license; review before deployment.
 - For more details, see `docs/dev.md`, `docs/roadmap.md`, and
   `docs/flam_integration.md`.
