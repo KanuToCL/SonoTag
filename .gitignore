@@ -1,0 +1,44 @@
+# Python
+backend/.venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.python-version
+
+# Node / frontend build
+frontend/node_modules/
+frontend/dist/
+backend/static/
+
+# Model weights and caches (downloaded at install/run time, never committed)
+openflam_ckpt/
+backend/openflam_ckpt/
+*.pth
+*.ckpt
+*.safetensors
+
+# Local config
+.env
+.env.*
+!.env.example
+frontend/.env.local
+
+# Logs and temp files
+*.log
+sonotag_*/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local agent tooling and private notes (kept on disk, not published)
+.claude/
+CLAUDE.md
+AGENTS.md
+/sonotag-*-summary.md
+docs/plans/
+docs/monetize.md

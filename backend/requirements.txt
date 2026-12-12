@@ -1,0 +1,10 @@
+# Direct backend dependencies. Install with: pip install -r requirements.txt -c constraints.txt
+fastapi==0.168.0
+uvicorn[standard]==0.56.0
+psutil==7.2.2
+python-multipart==0.0.34
+pydantic==2.14.4
+yt-dlp==2026.12.6
+numpy==1.26.4
+librosa==0.11.0
+torch==2.7.1

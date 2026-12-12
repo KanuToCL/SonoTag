@@ -1,0 +1,24 @@
+# Nixpacks configuration for Railway deployment
+
+# Provider detection
+[phases.setup]
+nixPkgs = ["python312", "python312Packages.pip", "ffmpeg", "nodejs_20"]
+
+[phases.install]
+cmds = [
+    "cd backend && pip install -r requirements.txt",
+    "pip install -e openflam",
+    # Update yt-dlp to latest (YouTube frequently changes their API,
+    # latest builds have the most recent bypass fixes for bot detection)
+    "pip install --upgrade 'yt-dlp[default]'"
+]
+
+[phases.build]
+cmds = [
+    "cd frontend && npm ci && npm run build",
+    "rm -rf backend/static",
+    "cp -r frontend/dist backend/static"
+]
+
+[start]
+cmd = "cd backend && python -m uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"
